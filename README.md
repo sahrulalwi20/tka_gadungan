@@ -1,4 +1,4 @@
-# 🎓 Aplikasi Simulasi TKA & ANBK (Firebase Edition)
+# 🎓 Aplikasi Simulasi TKA
 
 ![HTML5](https://img.shields.io/badge/HTML5-Single--File%20SPA-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
@@ -8,7 +8,7 @@
 <div align="center">
 <img src="./logo.png" alt="Logo LENTERA SDN PULE 1" width="200" /></div>
 
-Aplikasi web **Simulasi Tes Kemampuan Akademik (TKA) & Asesmen Nasional Berbasis Komputer (ANBK)** berbasis arsitektur *serverless* satu file tunggal (*Single-File WebApp*) yang terintegrasi penuh dengan **Firebase Authentication** dan **Cloud Firestore** secara *real-time*.
+Aplikasi web **Simulasi Tes Kemampuan Akademik (TKA)** berbasis arsitektur *serverless* satu file tunggal (*Single-File WebApp*) yang terintegrasi penuh dengan **Firebase Authentication** dan **Cloud Firestore** secara *real-time*.
 
 ---
 
@@ -85,4 +85,4 @@ const firebaseConfig = {
 ---
 
 ## 📝 Lisensi & Penggunaan
-Dikembangkan untuk mendukung pelaksanaan Simulasi TKA & ANBK di satuan pendidikan secara mandiri, cepat, dan terintegrasi *cloud*.
+Dikembangkan untuk mendukung pelaksanaan Simulasi TKA di satuan pendidikan secara mandiri, cepat, dan terintegrasi *cloud*.
