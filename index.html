@@ -1165,12 +1165,12 @@ const renderLoginSiswa = () => {
             id="login-password"
             required
             placeholder="Masukkan kata sandi..."
-            class="w-full pl-10 pr-11 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
+            class="w-full pl-10 pr-12 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
           />
           <button
             type="button"
-            onclick="window.app.togglePassword()"
-            class="absolute right-3.5 text-slate-400 hover:text-slate-700 focus:outline-none"
+            onclick="window.app.togglePassword('login-password', this)"
+            class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
             <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
@@ -2115,12 +2115,12 @@ const renderAdminLogin = () => {
             required
             placeholder="••••••••"
             value="${IS_PREVIEW ? 'admin123' : ''}"
-            class="w-full pl-10 pr-11 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
+            class="w-full pl-10 pr-12 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
           />
           <button
             type="button"
-            onclick="window.app.togglePassword()"
-            class="absolute right-3.5 text-slate-400 hover:text-slate-700 focus:outline-none"
+            onclick="window.app.togglePassword('admin-password', this)"
+            class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
             <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
@@ -4384,12 +4384,26 @@ const startExamTimer = (durasiMenit) => {
 // ============================================================================
 window.app = {
   switchView(viewName) {
+    state.showPassword = false;
     state.currentView = viewName;
     render();
   },
 
-  togglePassword() {
+  togglePassword(inputId, btnEl) {
     state.showPassword = !state.showPassword;
+    const targetId = inputId || (state.currentView === 'admin_login' ? 'admin-password' : 'login-password');
+    const inputEl = document.getElementById(targetId);
+
+    if (inputEl) {
+      inputEl.type = state.showPassword ? 'text' : 'password';
+      const iconEl = btnEl ? btnEl.querySelector('i') : inputEl.parentElement?.querySelector('button i');
+      if (iconEl) {
+        iconEl.classList.remove('fa-eye', 'fa-eye-slash');
+        iconEl.classList.add(state.showPassword ? 'fa-eye-slash' : 'fa-eye');
+      }
+      return;
+    }
+
     render();
   },
 
@@ -4563,6 +4577,7 @@ window.app = {
     if (state.exam.timerInterval) clearInterval(state.exam.timerInterval);
     exitFullScreen();
     state.currentSiswa = null;
+    state.showPassword = false;
     state.currentView = 'login';
     render();
   },
@@ -4732,6 +4747,7 @@ window.app = {
       try { await fbAuthFns.signOut(auth); } catch (_) {}
     }
     state.adminSession = null;
+    state.showPassword = false;
     state.currentView = 'login';
     render();
   },
