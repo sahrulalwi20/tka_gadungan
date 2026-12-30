@@ -5,6 +5,9 @@
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%26%20Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
+<div align="center">
+<img src="./logo.png" alt="Logo LENTERA SDN PULE 1" width="200" /></div>
+
 Aplikasi web **Simulasi Tes Kemampuan Akademik (TKA) & Asesmen Nasional Berbasis Komputer (ANBK)** berbasis arsitektur *serverless* satu file tunggal (*Single-File WebApp*) yang terintegrasi penuh dengan **Firebase Authentication** dan **Cloud Firestore** secara *real-time*.
 
 ---
