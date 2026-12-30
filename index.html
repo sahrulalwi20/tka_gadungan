@@ -1173,7 +1173,7 @@ const renderLoginSiswa = () => {
             class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
-            <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
+            <i class="fa-regular ${state.showPassword ? 'fa-eye' : 'fa-eye-slash'} text-sm"></i>
           </button>
         </div>
       </div>
@@ -2123,7 +2123,7 @@ const renderAdminLogin = () => {
             class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
-            <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
+            <i class="fa-regular ${state.showPassword ? 'fa-eye' : 'fa-eye-slash'} text-sm"></i>
           </button>
         </div>
       </div>
@@ -4398,8 +4398,8 @@ window.app = {
       inputEl.type = state.showPassword ? 'text' : 'password';
       const iconEl = btnEl ? btnEl.querySelector('i') : inputEl.parentElement?.querySelector('button i');
       if (iconEl) {
-        iconEl.classList.remove('fa-eye', 'fa-eye-slash');
-        iconEl.classList.add(state.showPassword ? 'fa-eye-slash' : 'fa-eye');
+        iconEl.classList.remove('fa-eye-slash', 'fa-eye');
+        iconEl.classList.add(state.showPassword ? 'fa-eye' : 'fa-eye-slash');
       }
       return;
     }
